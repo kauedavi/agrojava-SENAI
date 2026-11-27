@@ -15,7 +15,7 @@ public class AnaliseAgro {
     }
 
     public static double calcularMediaChuvas(double total, int quantidadeDias) {
-        if (quantidadeDias == 0) {
+        if (quantidadeDias <= 0) {
             return 0;
         }
         return total / quantidadeDias;

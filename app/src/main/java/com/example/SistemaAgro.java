@@ -137,12 +137,15 @@ public class SistemaAgro {
             return null;
         }
 
+        String[] bufferLinhas = new String[100];
         int totalLinhas = 0;
-        try (BufferedReader leitorContagem = new BufferedReader(new FileReader(arquivo))) {
-            leitorContagem.readLine();
+
+        try (BufferedReader leitorArquivo = new BufferedReader(new FileReader(arquivo))) {
+            leitorArquivo.readLine();
             String linha;
-            while ((linha = leitorContagem.readLine()) != null) {
-                if (!linha.trim().isEmpty()) {
+            while ((linha = leitorArquivo.readLine()) != null) {
+                if (!linha.trim().isEmpty() && totalLinhas < bufferLinhas.length) {
+                    bufferLinhas[totalLinhas] = linha;
                     totalLinhas++;
                 }
             }
@@ -152,20 +155,8 @@ public class SistemaAgro {
         }
 
         String[] linhasValidas = new String[totalLinhas];
-        int indice = 0;
-
-        try (BufferedReader leitorDados = new BufferedReader(new FileReader(arquivo))) {
-            leitorDados.readLine();
-            String linha;
-            while ((linha = leitorDados.readLine()) != null) {
-                if (!linha.trim().isEmpty()) {
-                    linhasValidas[indice] = linha;
-                    indice++;
-                }
-            }
-        } catch (IOException erro) {
-            System.out.println("Erro ao ler histórico de chuvas: " + erro.getMessage());
-            return null;
+        for (int i = 0; i < totalLinhas; i++) {
+            linhasValidas[i] = bufferLinhas[i];
         }
 
         return linhasValidas;
