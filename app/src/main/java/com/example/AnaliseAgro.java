@@ -1,5 +1,7 @@
 package com.example;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public class AnaliseAgro {
@@ -144,6 +146,63 @@ public class AnaliseAgro {
         }
 
         sb.append("Total de alertas: ").append(totalAlertas).append("\n");
+        return sb.toString();
+    }
+
+    public static String montarTextoRelatorioGerencial(int[][] umidadeTalhoes) {
+        int somaUmidade = 0;
+        int totalTalhoes = 16;
+        int talhoesAdequados = 0;
+        int talhoesCriticos = 0;
+        int talhoesComIrrigacao = 0;
+
+        int menorUmidade = Integer.MAX_VALUE;
+        int maiorUmidade = Integer.MIN_VALUE;
+        String talhaoMaisSeco = "";
+        String talhaoMaisUmido = "";
+
+        for (int linha = 0; linha < umidadeTalhoes.length; linha++) {
+            for (int coluna = 0; coluna < umidadeTalhoes[linha].length; coluna++) {
+                int umidade = umidadeTalhoes[linha][coluna];
+                String codigoTalhao = gerarCodigoTalhao(linha, coluna);
+                String status = classificarUmidade(umidade);
+
+                somaUmidade += umidade;
+
+                if (status.equals("Adequado")) {
+                    talhoesAdequados++;
+                } else {
+                    talhoesComIrrigacao++;
+                    if (status.equals("Crítico")) {
+                        talhoesCriticos++;
+                    }
+                }
+
+                if (umidade < menorUmidade) {
+                    menorUmidade = umidade;
+                    talhaoMaisSeco = codigoTalhao + "-" + umidade + "%";
+                }
+                if (umidade > maiorUmidade) {
+                    maiorUmidade = umidade;
+                    talhaoMaisUmido = codigoTalhao + "-" + umidade + "%";
+                }
+            }
+        }
+
+        int mediaGeral = somaUmidade / totalTalhoes;
+        int percentualIrrigacao = (talhoesComIrrigacao * 100) / totalTalhoes;
+        String dataAtual = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("===== RELATORIO DA FAZENDA =====\n");
+        sb.append("Data: ").append(dataAtual).append("\n");
+        sb.append("Media Geral: ").append(mediaGeral).append("%\n");
+        sb.append("Talhoes Criticos: ").append(talhoesCriticos).append("\n");
+        sb.append("Talhoes Adequados: ").append(talhoesAdequados).append("\n");
+        sb.append("Necessidade de Irrigacao: ").append(percentualIrrigacao).append("%\n");
+        sb.append("Talhao mais seco: ").append(talhaoMaisSeco).append("\n");
+        sb.append("Talhao mais umido: ").append(talhaoMaisUmido).append("\n");
+
         return sb.toString();
     }
 }

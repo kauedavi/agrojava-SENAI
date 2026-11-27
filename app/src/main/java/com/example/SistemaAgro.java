@@ -21,6 +21,7 @@ public class SistemaAgro {
     static boolean talhoesCadastrados = false;
     static final String ARQUIVO_CHUVAS = "historico_chuvas.csv";
     static final String ARQUIVO_TALHOES = "mapa_umidade.csv";
+    static final String ARQUIVO_RELATORIO = "relatorio_fazenda.txt";
 
     public static void main(String[] args) {
         exibirMenuPrincipal();
@@ -38,6 +39,8 @@ public class SistemaAgro {
             System.out.println("4) Consultar Histórico de Chuvas");
             System.out.println("5) Identificar Semana Mais Chuvosa");
             System.out.println("6) Dashboard Climático");
+            System.out.println("7) Relatório Gerencial da Fazenda");
+            System.out.println("8) Exportar Relatório da Fazenda (.txt)");
             System.out.println("0) Sair");
             System.out.print("Escolha uma opção: ");
 
@@ -68,6 +71,12 @@ public class SistemaAgro {
                     break;
                 case 6:
                     exibirDashboardClimatico();
+                    break;
+                case 7:
+                    exibirRelatorioGerencial();
+                    break;
+                case 8:
+                    exportarRelatorioGerencial();
                     break;
                 case 0:
                     System.out.println("Encerrando o sistema AgroJava...");
@@ -318,5 +327,29 @@ public class SistemaAgro {
             return false;
         }
         return false;
+    }
+
+    public static void exibirRelatorioGerencial() {
+        System.out.println();
+        if (!garantirDadosTalhoes()) {
+            return;
+        }
+
+        String textoRelatorio = AnaliseAgro.montarTextoRelatorioGerencial(umidadeTalhoes);
+        System.out.print(textoRelatorio);
+    }
+
+    public static void exportarRelatorioGerencial() {
+        if (!garantirDadosTalhoes()) {
+            return;
+        }
+
+        String conteudo = AnaliseAgro.montarTextoRelatorioGerencial(umidadeTalhoes);
+        try (BufferedWriter escritor = new BufferedWriter(new FileWriter(ARQUIVO_RELATORIO))) {
+            escritor.write(conteudo);
+            System.out.println("Relatório exportado com sucesso para " + ARQUIVO_RELATORIO);
+        } catch (IOException erro) {
+            System.out.println("Erro ao exportar relatório: " + erro.getMessage());
+        }
     }
 }
