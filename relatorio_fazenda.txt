@@ -1,0 +1,8 @@
+===== RELATORIO DA FAZENDA =====
+Data: 08/12/2026
+Media Geral: 46%
+Talhoes Criticos: 2
+Talhoes Adequados: 14
+Necessidade de Irrigacao: 12%
+Talhao mais seco: A4-12%
+Talhao mais umido: B2-87%

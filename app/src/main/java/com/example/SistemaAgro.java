@@ -32,7 +32,7 @@ public class SistemaAgro {
         int opcaoEscolhida = -1;
 
         while (opcaoEscolhida != 0) {
-            System.out.println("\n===== SISTEMA INTEGRADO DO AGRONEGÓCIO (AGROJAVA) =====");
+            System.out.println("\n===== AGROJAVA =====");
             System.out.println("1) Cadastrar Dados (Chuvas da Semana e Umidade dos Talhões)");
             System.out.println("2) Exibir Mapa do Campo");
             System.out.println("3) Relatório de Alertas de Irrigação");
@@ -84,7 +84,16 @@ public class SistemaAgro {
                 default:
                     System.out.println("Opção inválida. Tente novamente.");
             }
+
+            if (opcaoEscolhida != 0) {
+                pausarTela();
+            }
         }
+    }
+
+    public static void pausarTela() {
+        System.out.print("\nPressione ENTER para voltar ao menu...");
+        leitor.nextLine();
     }
 
    public static void cadastrarChuvasSemana() {
